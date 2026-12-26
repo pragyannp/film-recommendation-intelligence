@@ -28,7 +28,7 @@ One list for each segment holds 13% more loved films than one list for everybody
 
 **What the segments shouldn't be used for.** They say what to write and not whom to write to. Who goes quiet follows from how active a member was, and hardly from their taste.
 
-**What should wait.** The value in money, for two reasons. The data doesn't say whether a film was found because of the list, and it has no prices. An experiment answers the first: a tenth of the members, drawn at random, keep the popular list for two months, and the two groups are compared by loved films and by how many are still active. What an active member is worth has to come from the service's own books.
+**What should wait.** The value in money, for two reasons. The data doesn't say whether a film was found because of the list, and it has no prices. An A/B test answers the first: 108,000 members, drawn at random, keep the popular list for eight weeks, as many others get their own, and the two groups are compared by all the films they love. This is enough to notice a difference of 2%, provided that the result is read once, at the end. Read every week, a test without any effect would announce a winner in 15% of the cases instead of 5%. What an active member is worth has to come from the service's own books.
 
 **When to stop trusting this.** The advantage over the popular list is measured every month. It falls from 13 points in the first month to 6 in the second, and in the third nothing is left of it. The model should therefore learn again every month, which takes twenty minutes on a laptop and brought the advantage back to 10 points in November. Should it lie below 6.6 points in spite of a new training, the popular list is the safe choice until the reason is found.
 

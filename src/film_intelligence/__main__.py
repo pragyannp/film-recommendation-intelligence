@@ -1,4 +1,4 @@
-"""python -m film_intelligence read | learn | weigh | test | segments | onboard | price | renew | watch | guess | contest | all | serve"""
+"""python -m film_intelligence read | learn | weigh | test | segments | onboard | price | renew | watch | guess | contest | plan | evals | all | serve"""
 
 import argparse
 import logging

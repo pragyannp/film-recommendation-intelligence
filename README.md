@@ -4,9 +4,11 @@
 
 A film service owns 17,770 films, and a member sees only ten of them at a time. If the ten are right, the member finds something to love and comes back. If they are the same ten for everybody, most of the catalogue has been paid for and is never seen, since 3.5% of the films carry half of all ratings.
 
-The idea behind this project is that a member's past can be translated into a position among tastes. An **encoder-decoder** learns this position from 100 million ratings of the Netflix Prize and foretells the films a member will love in the next two months, and a **clustering** that is learnt together with it divides the members into eight segments. **ALS matrix factorisation**, **association rules** and the **communities** of the film network add what the encoder-decoder doesn't know, and a choice model decides how much each of them counts.
+Tell me what you have loved, and I shall guess what you reach for next! That was the idea, at least. An **encoder-decoder** translates a member's past into a position among tastes. It learns this position from 100 million ratings of the Netflix Prize and foretells the films a member will love in the next two months, and a **clustering** that is learnt together with it divides the members into eight segments. **ALS matrix factorisation**, **association rules** and the **communities** of the film network add what the encoder-decoder doesn't know, and a choice model decides how much each of them counts.
 
 ![The positions of 20,000 members, coloured by their segment](reports/figures/04_positions.png)
+
+*In a hurry? Read [what the encoder-decoder adds](#what-the-encoder-decoder-adds), then [the model in production](#the-model-in-production), and leave the equations for a rainy day.*
 
 ## What the encoder-decoder adds
 
@@ -97,6 +99,47 @@ Unless a row says otherwise, the results come from two months that took no part 
 | Forty questions to a new member | 73 loved films per 1,000 places instead of 63, yet no more members helped than with the popular list (37% and 38%) | notebook 4 |
 | Two months without a new training | The advantage over the popular list falls from +13.2 to −1.1 points, and with a new training it is +10.3 | notebook 5 |
 
+## The model in production
+
+A good score in a notebook is only the beginning! Somebody still has to decide whether the model may go out, whether it helps real people, and when its time is over. In a tech firm these three are called evals, an A/B test and monitoring.
+
+**Evals, before a release.** Every version has to pass the same list, and a failure has a consequence. The first two gains are judged by the lower end of their 95% range, so that luck alone doesn't open the door.
+
+| Eval | Result | Has to be | Passed | If not |
+|---|---|---|---|---|
+| Helps more members than the popular list | +14.2 points | at least 5 | yes | the present list stays in use |
+| The encoder-decoder adds to the other methods | +5.6 points | at least 2 | yes | the present list stays in use |
+| The highest chances are kept | 2.0 points too high | at most 3 | yes | the present list stays in use |
+| Every length of history gains | +8.2 points or more | at least 0 | yes | the present list stays in use |
+| No film crowds out the others | on 5.0% of the lists | at most 5% | yes | the present list stays in use |
+| The lists still help with that limit | +10.4 points | at least 5 | yes | the present list stays in use |
+| New members gain from forty questions | −0.5 points | at least 0 | **no** | new members get the popular list |
+
+I set the limits when I already knew the results. For this model they are a description, and only for the next one are they a real exam. `python -m film_intelligence evals` reads them from `reports/` within seconds, and GitHub does so after every change.
+
+**An A/B test, on real people.** Would the members have found their films anyway? The past can't say, because nobody was ever shown my list. The test gives one half of the members the popular list and the other half their own ten, and compares all the films they love, on the list or not. **It hasn't been run**, since for that one needs a real service. What I could do is plan it on 281,405 members in July and August 2005.
+
+```math
+n=\frac{2\,(z_{0.975}+z_{0.8})^2\,\sigma^2(1-\rho^2)}{\delta^2},\qquad
+\tilde y_u=y_u-\theta\,(x_u-\bar x),\qquad
+\theta=\frac{\operatorname{cov}(x,y)}{\operatorname{var}(x)}
+```
+
+To notice 2% more loved films, each group needs 108,000 members for eight weeks. It would be 229,000 without two precautions: a member counts with 100 films at most, and what their own past ($x_u$) explains is taken out of the result ($y_u$), which is known as CUPED. The result is read once, on a day chosen beforehand. I rehearsed this 10,000 times on members for whom nothing was changed. Read once, the test announces a winner in 5.0% of the cases, as it should, and read every week it does so in 15.4%. So, no peeking!
+
+![What the A/B test needs, and how it can be spoilt](reports/figures/20_ab_test.png)
+
+**Monitoring, every month.** Models go stale, a bit like bread, and this one faster than I had expected.
+
+| Members helped, in points more than the popular list | September | October | November | December |
+|---|---|---|---|---|
+| Learnt on 1 September | +13.2 | +6.2 | −1.1 | +2.8 |
+| Learnt again on 1 November | | | **+10.3** | **+8.5** |
+
+The model therefore has to learn again every month, which takes twenty minutes on a laptop. An alarm rings when less than half of the first advantage is left, in case even that isn't enough.
+
+![The advantage over the popularity list, month after month](reports/figures/19_alarm.png)
+
 ## Supporting methods
 
 **Association rules with a fair lift.** The usual lift compares a pair of films with a world in which all members are alike. A member who loves a thousand films puts half a million pairs into the count, and so nearly every pair seems connected: the median lift is 3.8. The fair lift compares the pair with a world in which every member loves as many films, and every film has as many admirers, as in the data. Its median is 1.09.
@@ -139,7 +182,7 @@ They are saved with their output and can be read here without running anything. 
 | [2 Write the structure](notebooks/2_write_the_structure.ipynb) | What behaviour produced this data? | The encoder-decoder and its segments, ALS, association rules, the network of films |
 | [3 Identify the effect](notebooks/3_identify_the_effect.ipynb) | What can this data really tell us? | What the encoder-decoder adds, the weight of every method, the ways to segment, who goes quiet |
 | [4 Fit the data, then run it forward](notebooks/4_fit_and_run_forward.ipynb) | How big is it, and what happens next? | The unseen months, calibration, an invented visitor, members without a history |
-| [5 Decide, sign and keep watching](notebooks/5_decide_and_watch.ipynb) | What should we do, and when should we stop trusting this? | The price of a place, campaigns for the segments, an alarm and a [memo](reports/memo.md) |
+| [5 Decide, sign and keep watching](notebooks/5_decide_and_watch.ipynb) | What should we do, and when should we stop trusting this? | The price of a place, campaigns for the segments, evals, the plan of an A/B test, an alarm and a [memo](reports/memo.md) |
 
 ## How it is built
 
@@ -159,16 +202,17 @@ flowchart LR
   F --> I
   I --> J[Prices<br>ten films each]
   H --> K[Campaigns]
-  J --> L[FastAPI]
-  J --> M[Monthly alarm]
+  J --> N[Evals] --> L[FastAPI]
+  L --> M[Monthly alarm]
+  M -->|learn again| G
 ```
 
 | Where | What |
 |---|---|
 | `cpp/` | Reading the text files, ALS and the counting of all pairs, on every core of the computer |
 | `sql/` | Checks, the catalogue, the members and the months |
-| `src/film_intelligence/` | `encoder_decoder`, `segments`, `als`, `rules`, `network`, `choice`, `price`, `onboarding`, `exam`, `monitor`, `api` |
-| `tests/` | 33 tests on an invented catalogue whose tastes are known, so that no download is needed |
+| `src/film_intelligence/` | `encoder_decoder`, `segments`, `als`, `rules`, `network`, `choice`, `price`, `onboarding`, `exam`, `evals`, `ab_test`, `monitor`, `api` |
+| `tests/` | 41 tests on an invented catalogue whose tastes are known, so that no download is needed |
 
 The training, the exam and the prices were run a second time from the text files. The share of members helped came out the same to within 0.01 points for every list.
 
@@ -210,13 +254,16 @@ curl -X POST http://127.0.0.1:8000/recommend -H "Content-Type: application/json"
 
 ## What is still concealed
 
-- **What a recommendation causes.** Nobody recorded what the members were shown. A film that was on the list and was loved afterwards might have been found without it, and only an experiment would tell the two apart.
-- **What was watched and never rated.** The files hold ratings, and a member who watched a film without rating it looks like one who never saw it.
-- **Whether the segments are real groups.** HDBSCAN, which looks for dense groups, finds none. Taste is a continuum, and the eight segments are useful districts of it with borders that somebody had to draw.
-- **How it does today.** The ratings end in 2005, when films came by post. The method carries over, whereas the numbers don't.
+A good model gives you a few answers and then, if you are honest with it, a longer list of questions. These are mine.
+
+- **Whether my list causes the love.** Maybe the member would have found the film anyway! Nobody recorded what they were shown, so only the A/B test can tell. It is planned and rehearsed, and all it needs now is a film service. Wanna lend me yours? :)
+- **What was watched and never rated.** Some people watch a film, love it and never tell anybody. In this data they look exactly like people who haven't seen it.
+- **Where one taste ends and the next begins.** I searched for clear borders with HDBSCAN, which looks for dense groups, and found none. Taste is a continuum, and so somebody has to decide how many segments there are. This time it was me.
+- **What a brand-new film is worth.** Without a single rating it has no position yet, and the model can't recommend it. For that I would have to know what the film is about, and the ratings don't say.
+- **How it would do today.** The ratings end in 2005, when films still came by post! The method carries over, whereas the numbers don't.
 
 ## Credits
 
 The data is that of the Netflix Prize, which Netflix made available for research. This project isn't connected with Netflix or endorsed by it, uses the data for study only, and contains no ratings and nothing about a single member. J. Bennett and S. Lanning, *The Netflix Prize*, KDD Cup and Workshop (2007). Typeface: Archivo, SIL Open Font License. Edits assisted by AI.
 
-**References.** Zhou and others, *Large-scale parallel collaborative filtering for the Netflix Prize* (2008). Hu, Koren and Volinsky, *Collaborative filtering for implicit feedback datasets* (2008). Kingma and Welling, *Auto-encoding variational Bayes* (2014). Liang and others, *Variational autoencoders for collaborative filtering* (2018). Jiang and others, *Variational deep embedding: an unsupervised and generative approach to clustering* (2017). McFadden, *Conditional logit analysis of qualitative choice behavior* (1974). Agrawal, Imieliński and Swami, *Mining association rules between sets of items in large databases* (1993). Saracco and others, *Inferring monopartite projections of bipartite networks* (2017). Blondel and others, *Fast unfolding of communities in large networks* (2008). Page and others, *The PageRank citation ranking* (1999). Benjamini and Hochberg, *Controlling the false discovery rate* (1995).
+**References.** Zhou and others, *Large-scale parallel collaborative filtering for the Netflix Prize* (2008). Hu, Koren and Volinsky, *Collaborative filtering for implicit feedback datasets* (2008). Kingma and Welling, *Auto-encoding variational Bayes* (2014). Liang and others, *Variational autoencoders for collaborative filtering* (2018). Jiang and others, *Variational deep embedding: an unsupervised and generative approach to clustering* (2017). McFadden, *Conditional logit analysis of qualitative choice behavior* (1974). Agrawal, Imieliński and Swami, *Mining association rules between sets of items in large databases* (1993). Saracco and others, *Inferring monopartite projections of bipartite networks* (2017). Blondel and others, *Fast unfolding of communities in large networks* (2008). Page and others, *The PageRank citation ranking* (1999). Benjamini and Hochberg, *Controlling the false discovery rate* (1995). Deng and others, *Improving the sensitivity of online controlled experiments by utilizing pre-experiment data* (2013). Breck and others, *The ML test score: a rubric for ML production readiness and technical debt reduction* (2017).

@@ -15,6 +15,7 @@ jobs:
       - run: pip install -r requirements.txt && pip install --no-deps -e . && pip install pytest httpx ruff
       - run: ruff check .
       - run: pytest -q          # on an invented catalogue: the real ratings aren't in the repository
+      - run: python -m film_intelligence evals   # a model that fails them turns this check red
   image:
     runs-on: ubuntu-latest
     steps:

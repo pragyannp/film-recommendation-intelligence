@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from . import als, choice, network, onboarding, price, rules, settings, warehouse
+from . import ab_test, als, choice, evals, network, onboarding, price, rules, settings, warehouse
 from . import encoder_decoder as ed
 from . import exam as ex
 from . import ratings as store
@@ -658,12 +658,17 @@ def contest() -> None:
     note("contest", {"film_mean_rmse": float(np.sqrt((miss**2).mean())), "als": out})
 
 
+def plan() -> None:
+    """The size of the A/B test, and a rehearsal of it on members for whom nothing was changed."""
+    note("ab_test", ab_test.plan(store.load()))
+
+
 STEPS = {
     "read": read,
     "learn": lambda: [learn(day) for day in (settings.VALIDATION[0], settings.TEST[0])],
     "weigh": weigh, "test": test, "segments": segments, "onboard": onboard, "price": price_, "renew": renew,
     "watch": watch,
-    "guess": first_guess, "contest": contest,
+    "guess": first_guess, "contest": contest, "plan": plan, "evals": evals.run,
 }  # fmt: skip
 
 

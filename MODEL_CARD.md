@@ -35,4 +35,6 @@
 
 **When to stop trusting it.** The share of members helped, minus that of the popularity list, is measured every month. When even the upper end of its 95% interval falls below half of the advantage of its first month, the model has to learn again. Until then the list of the most loved films is the safe choice. Notebook 5 shows it.
 
-**Before real use** it would need newer data, the number of copies or the cost of every film for the limit on places, and an experiment in which some members keep their old list.
+**Before a release** every version has to pass the evals in `src/film_intelligence/evals.py`. This one passes the six that decide about a release and fails the one about new members, who therefore keep the popular list. The limits were set when the results were known, and so they are a real exam only for the next version.
+
+**Before real use** it would need newer data, the number of copies or the cost of every film for the limit on places, and an A/B test in which half of the members keep the popular list. The test is planned and hasn't been run. To notice 2% more loved films it takes 108,000 members in each group and eight weeks, and its result is read once, at the end.

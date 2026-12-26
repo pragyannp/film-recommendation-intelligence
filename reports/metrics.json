@@ -532,5 +532,55 @@
    "community": 0.224,
    "lately": 2.722
   }
+ },
+ "ab_test": {
+  "from": "2005-07-01",
+  "until": "2005-08-26",
+  "weeks": 8,
+  "members": 281405,
+  "loved": 10.576944351196289,
+  "capped": 0.015614505783479327,
+  "correlation": 0.3659254385201725,
+  "sizes": [
+   {
+    "more loved films": 0.01,
+    "every film": 914628,
+    "at most 100": 498925,
+    "and their own past": 432118
+   },
+   {
+    "more loved films": 0.02,
+    "every film": 228657,
+    "at most 100": 124732,
+    "and their own past": 108030
+   },
+   {
+    "more loved films": 0.05,
+    "every film": 36586,
+    "at most 100": 19957,
+    "and their own past": 17285
+   }
+  ],
+  "smallest_effect_with_everybody": 0.017524715799521237,
+  "false_alarms_read_once": [
+   0.0465,
+   0.05,
+   0.05,
+   0.0508,
+   0.0525,
+   0.0529,
+   0.0508,
+   0.0496
+  ],
+  "false_alarms_read_every_week": [
+   0.0465,
+   0.0789,
+   0.1002,
+   0.1159,
+   0.1287,
+   0.14,
+   0.1481,
+   0.1539
+  ]
  }
 }

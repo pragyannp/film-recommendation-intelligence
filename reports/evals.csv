@@ -1,0 +1,14 @@
+eval,value,rule,limit,decides,passed
+Helps more members than the popular list,0.14171499999999998,>=,0.05,release,True
+The encoder-decoder adds to the other methods,0.05624875,>=,0.02,release,True
+The highest chances are kept,0.019733221557405256,<=,0.03,release,True
+Every length of history gains,0.0823474831825563,>=,0.0,release,True
+No film crowds out the others,0.0500166666666666,<=,0.051000000000000004,release,True
+The lists still help with that limit,0.10426666666666662,>=,0.05,release,True
+New members gain from forty questions,-0.005333333333333301,>=,0.0,members,False
+"September, learnt on 1 September",0.1394016666666666,>=,0.0658333333333333,month,True
+"October, learnt on 1 September",0.0707349999999999,>=,0.0658333333333333,month,True
+"November, learnt on 1 September",-0.00313,>=,0.0658333333333333,month,False
+"December, learnt on 1 September",0.0356666666666666,>=,0.0658333333333333,month,False
+"November, learnt again on 1 November",0.111,>=,0.0658333333333333,month,True
+"December, learnt again on 1 November",0.0924016666666666,>=,0.0658333333333333,month,True
