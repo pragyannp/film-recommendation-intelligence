@@ -32,7 +32,7 @@ With the encoder-decoder, **5.9 members in 100 more** find a film they love than
 **The encoder.** It sums up what member $u$ loved and what they only rated, over all years and over the last three months (the four groups $P_{ut}$), and returns a bell curve around their position $z$.
 
 ```math
-q_\phi(z\mid h_u)=\mathcal N\big(\mu_\phi(h_u),\,\operatorname{diag}\sigma_\phi^2(h_u)\big),\qquad
+q_\phi(z\mid h_u)=\mathcal N\big(\mu_\phi(h_u),\,\mathrm{diag}\sigma_\phi^2(h_u)\big),\qquad
 h_u=\sum_t\frac{1}{\sqrt{n_{ut}+1}}\sum_{i\in P_{ut}}e_{ti}
 ```
 
@@ -122,7 +122,7 @@ I set the limits when I already knew the results. For this model they are a desc
 ```math
 n=\frac{2\,(z_{0.975}+z_{0.8})^2\,\sigma^2(1-\rho^2)}{\delta^2},\qquad
 \tilde y_u=y_u-\theta\,(x_u-\bar x),\qquad
-\theta=\frac{\operatorname{cov}(x,y)}{\operatorname{var}(x)}
+\theta=\frac{\mathrm{cov}(x,y)}{\mathrm{var}(x)}
 ```
 
 To notice 2% more loved films, each group needs 108,000 members for eight weeks. It would be 229,000 without two precautions: a member counts with 100 films at most, and what their own past ($x_u$) explains is taken out of the result ($y_u$), which is known as CUPED. The result is read once, on a day chosen beforehand. I rehearsed this 10,000 times on members for whom nothing was changed. Read once, the test announces a winner in 5.0% of the cases, as it should, and read every week it does so in 15.4%. So, no peeking!
