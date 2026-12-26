@@ -1,0 +1,13 @@
+# The exact versions the results were made with. The extra address offers PyTorch without its large graphics-card files.
+--extra-index-url https://download.pytorch.org/whl/cpu
+duckdb==1.5.3
+fastapi==0.136.1
+matplotlib==3.10.8
+networkx==3.6.1
+numpy==2.4.6
+pandas==3.0.3
+pydantic==2.13.3
+scikit-learn==1.9.0
+scipy==1.17.1
+torch==2.9.1
+uvicorn==0.46.0

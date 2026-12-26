@@ -1,0 +1,193 @@
+segment,kind,film,title,year,lift
+0,typical,8106,Predator: Collector's Edition,1987,2.3394427
+0,typical,7510,Blade,1998,2.2150447
+0,typical,14208,Pitch Black,2000,2.1868162
+0,typical,467,The Matrix: Revolutions,2003,2.114744
+0,typical,6930,Terminator 3: Rise of the Machines,2003,2.0363321
+0,typical,9885,Star Wars: Episode I: The Phantom Menace,1999,2.0021408
+0,typical,1798,Die Hard 2: Die Harder,1990,1.9530144
+0,typical,16468,Alien vs. Predator,2004,1.94928
+0,typical,3137,Blade: Trinity,2004,1.945116
+0,typical,2185,Bad Boys,1995,1.8782595
+0,typical,9881,The Fifth Element,1997,1.8697459
+0,typical,14717,XXX: Special Edition,2002,1.8674747
+0,loved most,5495,"I, Robot",2004,1.3015537
+0,loved most,5581,Star Wars: Episode V: The Empire Strikes Back,1980,1.4612731
+0,loved most,3937,Shrek 2,2004,0.9494654
+0,loved most,9627,Star Wars: Episode VI: Return of the Jedi,1983,1.5385101
+0,loved most,14549,The Shawshank Redemption: Special Edition,1994,0.8653192
+0,loved most,16953,Indiana Jones and the Last Crusade,1989,1.2382208
+0,loved most,12154,Spider-Man 2,2004,1.1052132
+0,loved most,16264,Star Wars: Episode IV: A New Hope,1977,1.5279251
+0,loved most,15123,Independence Day,1996,1.32363
+0,loved most,15204,The Day After Tomorrow,2004,1.1059734
+0,loved most,10946,The Incredibles,2004,0.93089056
+0,loved most,2371,The Bourne Supremacy,2004,0.9596354
+1,typical,17473,My Fair Lady: Special Edition,1964,2.5038488
+1,typical,4329,While You Were Sleeping,1995,2.3579814
+1,typical,12073,The Sound of Music,1965,2.2356846
+1,typical,1614,The American President,1995,2.2005968
+1,typical,14184,Mary Poppins,1964,2.2001278
+1,typical,12304,Mr. Holland's Opus,1995,2.1750097
+1,typical,7415,Gone with the Wind: Collector's Edition,1939,2.1714835
+1,typical,11264,The Princess Diaries (Widescreen),2001,2.1335886
+1,typical,14573,You've Got Mail,1998,2.1145554
+1,typical,2208,On Golden Pond,1981,2.0909584
+1,typical,11836,Three Men and a Baby,1987,2.0661805
+1,typical,7363,Driving Miss Daisy,1989,2.0038939
+1,loved most,3937,Shrek 2,2004,1.1651442
+1,loved most,14549,The Shawshank Redemption: Special Edition,1994,1.078238
+1,loved most,14102,The Notebook,2004,1.399152
+1,loved most,10946,The Incredibles,2004,1.1158983
+1,loved most,6286,Pretty Woman,1990,1.432144
+1,loved most,11282,Forrest Gump,1994,1.2091851
+1,loved most,16953,Indiana Jones and the Last Crusade,1989,1.1709663
+1,loved most,17168,National Treasure,2004,1.3732474
+1,loved most,12337,Harry Potter and the Prisoner of Azkaban,2004,1.2598819
+1,loved most,2371,The Bourne Supremacy,2004,0.9678661
+1,loved most,17354,The Terminal,2004,1.2392166
+1,loved most,3961,Finding Nemo (Widescreen),2003,1.2642639
+2,typical,12298,Along Came a Spider,2001,6.338748
+2,typical,12910,Double Jeopardy,1999,6.188998
+2,typical,14366,Lethal Weapon 4,1998,6.1352854
+2,typical,13461,The General's Daughter,1999,6.075733
+2,typical,9339,Pearl Harbor,2001,5.881636
+2,typical,7233,Men of Honor,2000,5.7992454
+2,typical,13650,Air Force One,1997,5.625466
+2,typical,6691,Entrapment,1999,5.606545
+2,typical,14312,The Patriot,2000,5.566434
+2,typical,12671,John Q,2001,5.5615788
+2,typical,16241,Con Air,1997,5.559053
+2,typical,12469,Twister,1996,5.2656155
+2,loved most,14312,The Patriot,2000,5.566434
+2,loved most,15204,The Day After Tomorrow,2004,4.252747
+2,loved most,15123,Independence Day,1996,4.956029
+2,loved most,7233,Men of Honor,2000,5.7992454
+2,loved most,12316,The Rock,1996,5.1447086
+2,loved most,12910,Double Jeopardy,1999,6.188998
+2,loved most,14366,Lethal Weapon 4,1998,6.1352854
+2,loved most,9339,Pearl Harbor,2001,5.881636
+2,loved most,16376,The Green Mile,1999,3.5301487
+2,loved most,16241,Con Air,1997,5.559053
+2,loved most,6286,Pretty Woman,1990,3.6537225
+2,loved most,12469,Twister,1996,5.2656155
+3,typical,5225,Rushmore,1998,3.4186049
+3,typical,5514,Dr. Strangelove,1964,3.361548
+3,typical,2464,This Is Spinal Tap,1984,3.222961
+3,typical,10450,A Clockwork Orange,1971,3.0621316
+3,typical,14197,Trainspotting: Collector's Edition,1996,3.046442
+3,typical,1718,The Life Aquatic with Steve Zissou,2004,3.0044467
+3,typical,16968,Donnie Darko,2001,2.933119
+3,typical,14273,I Heart Huckabees,2004,2.9000163
+3,typical,13855,Raging Bull,1980,2.8472142
+3,typical,17430,Run Lola Run,1998,2.803478
+3,typical,12083,Adaptation,2002,2.7761116
+3,typical,17507,Requiem for a Dream,2000,2.771333
+3,loved most,14549,The Shawshank Redemption: Special Edition,1994,1.1111121
+3,loved most,1864,Eternal Sunshine of the Spotless Mind,2004,1.9394598
+3,loved most,11063,Pulp Fiction,1994,1.7881212
+3,loved most,5514,Dr. Strangelove,1964,3.361548
+3,loved most,456,Kill Bill: Vol. 2,2004,1.5229458
+3,loved most,5581,Star Wars: Episode V: The Empire Strikes Back,1980,1.3788618
+3,loved most,12231,Lost in Translation,2003,2.275932
+3,loved most,5731,GoodFellas: Special Edition,1990,1.8379133
+3,loved most,5925,Fight Club,1999,1.8960546
+3,loved most,12292,The Godfather,1972,1.5915648
+3,loved most,10946,The Incredibles,2004,0.9475435
+3,loved most,2121,Being John Malkovich,1999,2.6671383
+4,typical,17173,Maria Full of Grace,2004,5.2272387
+4,typical,3874,The Motorcycle Diaries,2004,5.134776
+4,typical,12827,Kinsey,2004,4.722704
+4,typical,7785,The Station Agent,2003,4.5895796
+4,typical,481,Frida,2002,3.942701
+4,typical,6449,City of God,2002,3.5921755
+4,typical,3370,Whale Rider,2003,3.3211834
+4,typical,16639,Closer,2004,3.1135197
+4,typical,6028,Amelie,2001,3.0549924
+4,typical,13592,Life Is Beautiful,1997,2.9698534
+4,typical,11606,Hotel Rwanda,2005,2.9097393
+4,typical,11172,21 Grams,2003,2.891988
+4,loved most,11606,Hotel Rwanda,2005,2.9097393
+4,loved most,885,Ray,2004,2.0674458
+4,loved most,17173,Maria Full of Grace,2004,5.2272387
+4,loved most,3281,Sideways,2004,2.8166282
+4,loved most,2341,Super Size Me,2004,2.6607783
+4,loved most,2912,Finding Neverland,2004,2.1798515
+4,loved most,14549,The Shawshank Redemption: Special Edition,1994,1.225558
+4,loved most,3916,Garden State,2004,2.6444783
+4,loved most,11021,Fahrenheit 9/11,2004,2.5448353
+4,loved most,1864,Eternal Sunshine of the Spotless Mind,2004,2.4590542
+4,loved most,3874,The Motorcycle Diaries,2004,5.134776
+4,loved most,10946,The Incredibles,2004,1.1602951
+5,typical,13438,Swingers,1996,2.985763
+5,typical,5923,Snatch,2000,2.8386834
+5,typical,8781,The Royal Tenenbaums,2001,2.7834098
+5,typical,2177,"Lock, Stock and Two Smoking Barrels",1998,2.7496397
+5,typical,17507,Requiem for a Dream,2000,2.714446
+5,typical,5925,Fight Club,1999,2.6238906
+5,typical,16791,Blow,2001,2.5949938
+5,typical,8850,Rounders,1998,2.560674
+5,typical,11151,American History X,1998,2.5580518
+5,typical,15424,The Big Lebowski,1998,2.557992
+5,typical,174,Reservoir Dogs,1992,2.552295
+5,typical,15208,Dazed and Confused,1993,2.5344932
+5,loved most,14549,The Shawshank Redemption: Special Edition,1994,1.5938013
+5,loved most,11063,Pulp Fiction,1994,2.3047676
+5,loved most,456,Kill Bill: Vol. 2,2004,1.959375
+5,loved most,5925,Fight Club,1999,2.6238906
+5,loved most,11282,Forrest Gump,1994,1.5435045
+5,loved most,3916,Garden State,2004,2.2637832
+5,loved most,1864,Eternal Sunshine of the Spotless Mind,2004,2.028657
+5,loved most,6973,The Usual Suspects,1995,2.224887
+5,loved most,16953,Indiana Jones and the Last Crusade,1989,1.4156213
+5,loved most,570,American Beauty,1999,2.2245176
+5,loved most,14453,Kill Bill: Vol. 1,2003,2.1156178
+5,loved most,3150,Napoleon Dynamite,2004,2.1626012
+6,typical,7585,The Bridge on the River Kwai,1957,3.5718668
+6,typical,240,North by Northwest,1959,3.493126
+6,typical,13081,Chinatown,1974,3.3838868
+6,typical,6738,Rear Window,1954,3.248841
+6,typical,16222,Vertigo,1958,3.2221162
+6,typical,9527,12 Angry Men,1957,3.1940773
+6,typical,8158,Annie Hall,1977,3.1111975
+6,typical,8831,Citizen Kane,1941,3.0537853
+6,typical,4632,Gandhi,1982,2.9665174
+6,typical,17473,My Fair Lady: Special Edition,1964,2.851375
+6,typical,14279,Butch Cassidy and the Sundance Kid,1969,2.8150542
+6,typical,6427,To Kill a Mockingbird,1962,2.6278732
+6,loved most,14549,The Shawshank Redemption: Special Edition,1994,1.1643821
+6,loved most,12869,Schindler's List,1993,1.4312929
+6,loved most,12292,The Godfather,1972,1.5592446
+6,loved most,885,Ray,2004,1.0732799
+6,loved most,5514,Dr. Strangelove,1964,2.5980537
+6,loved most,6738,Rear Window,1954,3.248841
+6,loved most,6427,To Kill a Mockingbird,1962,2.6278732
+6,loved most,11606,Hotel Rwanda,2005,1.2264
+6,loved most,4639,Rain Man,1988,1.2091038
+6,loved most,8326,One Flew Over the Cuckoo's Nest,1975,1.9060696
+6,loved most,8831,Citizen Kane,1941,3.0537853
+6,loved most,11282,Forrest Gump,1994,0.90877235
+7,typical,9414,Are We There Yet?,2005,3.1366134
+7,typical,16112,Miss Congeniality 2: Armed and Fabulous,2005,2.739965
+7,typical,2456,A Cinderella Story,2004,2.720988
+7,typical,15062,White Chicks,2004,2.666849
+7,typical,405,Hostage,2005,2.5615654
+7,typical,7183,Racing Stripes,2005,2.5031426
+7,typical,13470,Jersey Girl,2004,2.494408
+7,typical,16261,Assault on Precinct 13,2005,2.486777
+7,typical,1072,Coach Carter,2005,2.4854767
+7,typical,12055,Twisted,2004,2.461377
+7,typical,5806,Raising Helen,2004,2.4428642
+7,typical,16405,The Prince and Me,2004,2.4289799
+7,loved most,1219,Man on Fire,2004,1.5605965
+7,loved most,14102,The Notebook,2004,1.840227
+7,loved most,3937,Shrek 2,2004,1.2741725
+7,loved most,15204,The Day After Tomorrow,2004,1.6612638
+7,loved most,5495,"I, Robot",2004,1.4278283
+7,loved most,17323,Hitch,2005,2.1859279
+7,loved most,2371,The Bourne Supremacy,2004,1.2517784
+7,loved most,13080,Troy,2004,1.5605366
+7,loved most,17168,National Treasure,2004,1.7023158
+7,loved most,8392,Ladder 49,2004,2.3024106
+7,loved most,12154,Spider-Man 2,2004,1.2022911
+7,loved most,885,Ray,2004,1.2926693
